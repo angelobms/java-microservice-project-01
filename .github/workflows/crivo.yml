@@ -1,0 +1,44 @@
+# Analisa o código com o CodeCrivo e falha quando o quality gate reprova.
+name: CodeCrivo
+on:
+  push:
+    branches: [main]
+  pull_request:
+    # Mudanças só nesta configuração não precisam de análise.
+    paths-ignore: [".github/**", "crivo.toml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crivo-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  analise:
+    # Pull requests de forks não recebem os segredos, então não podem enviar a análise.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CRIVO_VERSAO: v0.2.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Instala o CodeCrivo
+        working-directory: ${{ runner.temp }}
+        env:
+          # Token do GitHub com leitura de conteúdo em angelobms/codecrivo, que é privado.
+          GH_TOKEN: ${{ secrets.CODECRIVO_DOWNLOAD }}
+        run: |
+          gh release download "$CRIVO_VERSAO" --repo angelobms/codecrivo
+          sha256sum --check SHA256SUMS
+          sudo tar xzf codecrivo-linux-x86_64.tar.gz -C /usr/local/bin crivo
+      - name: Analisa
+        env:
+          # O endereço fica em segredo para não aparecer nos logs, que são públicos neste repositório.
+          CRIVO_URL: ${{ secrets.CRIVO_URL }}
+          CRIVO_TOKEN: ${{ secrets.CRIVO_TOKEN }}
+        run: |
+          # Sem o endereço, o scanner faria só uma análise local e o job passaria sem checar nada.
+          : "${CRIVO_URL:?crie o segredo CRIVO_URL em Settings > Secrets and variables > Actions}"
+          crivo scan .
