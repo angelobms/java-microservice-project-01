@@ -2,7 +2,6 @@ package com.bmsti.auth.services;
 
 import com.bmsti.auth.entity.User;
 import com.bmsti.auth.repository.UserRepository;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -32,7 +31,6 @@ class UserServiceTest {
     }
 
     @Test
-    @Disabled("Known bug: USER_NOT_FOUND uses \"s%\" instead of \"%s\", so String.format throws an IllegalFormatException")
     void rejectsUnknownUser() {
         when(userRepository.findByUserName("unknown")).thenReturn(null);
 

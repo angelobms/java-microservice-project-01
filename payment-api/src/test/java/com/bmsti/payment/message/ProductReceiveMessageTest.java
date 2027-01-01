@@ -4,7 +4,6 @@ import com.bmsti.payment.config.MessageConfig;
 import com.bmsti.payment.dto.ProductDTO;
 import com.bmsti.payment.entity.Product;
 import com.bmsti.payment.repository.ProductRepository;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -39,7 +38,6 @@ class ProductReceiveMessageTest {
     }
 
     @Test
-    @Disabled("Known bug: ProductDTO.id is mapped as \" id\" (leading space), so the id sent by product-api is lost")
     void readsMessagePublishedByProductApi() {
         MessageProperties properties = new MessageProperties();
         properties.setContentType(MessageProperties.CONTENT_TYPE_JSON);

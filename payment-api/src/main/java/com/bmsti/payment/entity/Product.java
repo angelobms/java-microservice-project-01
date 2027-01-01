@@ -16,7 +16,6 @@ import javax.persistence.*;
 public class Product {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.TABLE)
     private Long id;
 
     @Column(name = "stock", nullable = false, length = 10)

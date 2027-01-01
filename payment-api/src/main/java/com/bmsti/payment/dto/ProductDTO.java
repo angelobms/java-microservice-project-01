@@ -23,7 +23,7 @@ import java.io.Serializable;
 @EqualsAndHashCode
 public class ProductDTO extends RepresentationModel<ProductDTO> implements Serializable {
 
-    @JsonProperty(" id")
+    @JsonProperty("id")
     private Long id;
 
     @JsonProperty("stock")
