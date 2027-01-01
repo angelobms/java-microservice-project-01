@@ -1,3 +1,11 @@
 [project]
 key = "java-microservice-project-01"
 name = "Java Microservice Project 01"
+
+[scan]
+# Gerados por `mvn test` em cada módulo (JaCoCo).
+coverage = [
+  "auth-api/target/site/jacoco/jacoco.xml",
+  "product-api/target/site/jacoco/jacoco.xml",
+  "payment-api/target/site/jacoco/jacoco.xml",
+]

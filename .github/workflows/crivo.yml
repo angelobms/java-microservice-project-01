@@ -24,6 +24,17 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 11
+          cache: maven
+      - name: Testa e gera a cobertura
+        # Os *ApplicationTests sobem a aplicação inteira e precisam de MySQL.
+        run: |
+          for modulo in auth-api product-api payment-api; do
+            mvn -B -ntp -f "$modulo/pom.xml" test '-Dtest=!*ApplicationTests'
+          done
       - name: Instala o CodeCrivo
         working-directory: ${{ runner.temp }}
         env:
